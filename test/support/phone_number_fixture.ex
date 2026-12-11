@@ -604,6 +604,22 @@ defmodule PhoneNumberFixture do
     }
   end
 
+  def us_number_with_extension3() do
+    %PhoneNumber{
+      country_code: 1,
+      national_number: 8_009_013_355,
+      extension: "7246433"
+    }
+  end
+
+  def ru_number_with_extension() do
+    %PhoneNumber{
+      country_code: 7,
+      national_number: 4_232_022_511,
+      extension: "100"
+    }
+  end
+
   def yt_number() do
     %PhoneNumber{
       country_code: 262,

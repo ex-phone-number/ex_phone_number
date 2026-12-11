@@ -7,9 +7,15 @@ and this project aims to adhere to [Semantic Versioning](https://semver.org/spec
 
 ## [Unreleased]
 
+### Changed
+
+- Update extension patterns to current libphonenumber, adding "доб", `;` and `,,`
+
 ### Fixed
 
 - Exclude dev only mix task from package
+- Fix parsing of numbers next to non-ASCII text, such as Cyrillic labels
+- Fix case-insensitive and Unicode matching in `is_viable_phone_number?/1`
 
 ## [0.4.12] - 2026-10-25
 
