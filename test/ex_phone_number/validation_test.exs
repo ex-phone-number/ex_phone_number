@@ -158,6 +158,8 @@ defmodule ExPhoneNumber.ValidationTest do
 
       it "should match extension labels case-insensitively" do
         assert is_viable_phone_number?("(800) 901-3355 , EXT 7246433")
+        assert is_viable_phone_number?("8 (423) 202-25-11, \u0434\u043E\u0431. 100")
+        assert is_viable_phone_number?("8 (423) 202-25-11, \u0414\u041E\u0411. 100")
       end
     end
   end

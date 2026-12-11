@@ -945,6 +945,96 @@ defmodule ExPhoneNumber.ParsingTest do
         assert :ok == result
         assert PhoneNumberFixture.us_number_with_extension2() == phone_number
       end
+
+      it "should match the phone number #28" do
+        {result, phone_number} = parse("(800) 901-3355 x 7246433", RegionCodeFixture.us())
+        assert :ok == result
+        assert PhoneNumberFixture.us_number_with_extension3() == phone_number
+      end
+
+      it "should match the phone number #29" do
+        {result, phone_number} = parse("(800) 901-3355 , ext 7246433", RegionCodeFixture.us())
+        assert :ok == result
+        assert PhoneNumberFixture.us_number_with_extension3() == phone_number
+      end
+
+      it "should match the phone number #30" do
+        {result, phone_number} = parse("(800) 901-3355 ; 7246433", RegionCodeFixture.us())
+        assert :ok == result
+        assert PhoneNumberFixture.us_number_with_extension3() == phone_number
+      end
+
+      it "should match the phone number #31" do
+        {result, phone_number} = parse("(800) 901-3355;7246433", RegionCodeFixture.us())
+        assert :ok == result
+        assert PhoneNumberFixture.us_number_with_extension3() == phone_number
+      end
+
+      it "should match the phone number #32" do
+        {result, phone_number} = parse("(800) 901-3355 ,extension 7246433", RegionCodeFixture.us())
+        assert :ok == result
+        assert PhoneNumberFixture.us_number_with_extension3() == phone_number
+      end
+
+      it "should match the phone number #33" do
+        {result, phone_number} = parse("(800) 901-3355 ,extensi\u00F3n 7246433", RegionCodeFixture.us())
+        assert :ok == result
+        assert PhoneNumberFixture.us_number_with_extension3() == phone_number
+      end
+
+      it "should match the phone number #34" do
+        {result, phone_number} = parse("(800) 901-3355 ,extensio\u0301n 7246433", RegionCodeFixture.us())
+        assert :ok == result
+        assert PhoneNumberFixture.us_number_with_extension3() == phone_number
+      end
+
+      it "should match the phone number #35" do
+        {result, phone_number} = parse("(800) 901-3355 , 7246433", RegionCodeFixture.us())
+        assert :ok == result
+        assert PhoneNumberFixture.us_number_with_extension3() == phone_number
+      end
+
+      it "should match the phone number #36" do
+        {result, phone_number} = parse("(800) 901-3355 ext: 7246433", RegionCodeFixture.us())
+        assert :ok == result
+        assert PhoneNumberFixture.us_number_with_extension3() == phone_number
+      end
+
+      it "should match the phone number #37" do
+        {result, phone_number} = parse("8 (423) 202-25-11, \u0434\u043E\u0431. 100", RegionCodeFixture.ru())
+        assert :ok == result
+        assert PhoneNumberFixture.ru_number_with_extension() == phone_number
+      end
+
+      it "should match the phone number #38" do
+        {result, phone_number} = parse("8 (423) 202-25-11 \u0434\u043E\u0431. 100", RegionCodeFixture.ru())
+        assert :ok == result
+        assert PhoneNumberFixture.ru_number_with_extension() == phone_number
+      end
+
+      it "should match the phone number #39" do
+        {result, phone_number} = parse("8 (423) 202-25-11, \u0434\u043E\u0431 100", RegionCodeFixture.ru())
+        assert :ok == result
+        assert PhoneNumberFixture.ru_number_with_extension() == phone_number
+      end
+
+      it "should match the phone number #40" do
+        {result, phone_number} = parse("8 (423) 202-25-11 \u0434\u043E\u0431 100", RegionCodeFixture.ru())
+        assert :ok == result
+        assert PhoneNumberFixture.ru_number_with_extension() == phone_number
+      end
+
+      it "should match the phone number #41" do
+        {result, phone_number} = parse("8 (423) 202-25-11\u0434\u043E\u0431100", RegionCodeFixture.ru())
+        assert :ok == result
+        assert PhoneNumberFixture.ru_number_with_extension() == phone_number
+      end
+
+      it "should match the phone number #42" do
+        {result, phone_number} = parse("8 (423) 202-25-11, \u0414\u041E\u0411. 100", RegionCodeFixture.ru())
+        assert :ok == result
+        assert PhoneNumberFixture.ru_number_with_extension() == phone_number
+      end
     end
 
     context "Non-ASCII text around the number" do
@@ -964,6 +1054,166 @@ defmodule ExPhoneNumber.ParsingTest do
         {result, phone_number} = parse("Tel.:\u00A0\u00A00151 12345678", RegionCodeFixture.de())
         assert :ok == result
         assert %PhoneNumber{country_code: 49, national_number: 15_112_345_678} == phone_number
+      end
+
+      it "should match the phone number #4" do
+        {result, phone_number} = parse("8 (423) 202-25-11 (\u0434\u043E\u0431. 100)", RegionCodeFixture.ru())
+        assert :ok == result
+        assert PhoneNumberFixture.ru_number_with_extension() == phone_number
+      end
+
+      it "should match the phone number #5" do
+        {result, phone_number} =
+          parse("\u0422\u0435\u043B.: 8 (423) 202-25-11, \u0434\u043E\u0431. 100", RegionCodeFixture.ru())
+
+        assert :ok == result
+        assert PhoneNumberFixture.ru_number_with_extension() == phone_number
+      end
+    end
+
+    context "Long extension with explicit label" do
+      it "should match the phone number #1" do
+        {result, phone_number} = parse("tel:+6433316005;ext=0", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "0"} == phone_number
+      end
+
+      it "should match the phone number #2" do
+        {result, phone_number} = parse("tel:+6433316005;ext=01234567890123456789", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "01234567890123456789"} == phone_number
+      end
+
+      it "should match the error message #1" do
+        {result, message} = parse("tel:+6433316005;ext=012345678901234567890", RegionCodeFixture.nz())
+        assert :error == result
+        assert ErrorMessages.not_a_number() == message
+      end
+
+      it "should match the phone number #3" do
+        {result, phone_number} = parse("03 3316005ext:1", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "1"} == phone_number
+      end
+
+      it "should match the phone number #4" do
+        {result, phone_number} = parse("03 3316005 xtn:12345678901234567890", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "12345678901234567890"} == phone_number
+      end
+
+      it "should match the phone number #5" do
+        {result, phone_number} = parse("03 3316005 extension\t12345678901234567890", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "12345678901234567890"} == phone_number
+      end
+
+      it "should match the phone number #6" do
+        {result, phone_number} = parse("03 3316005 xtensio:12345678901234567890", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "12345678901234567890"} == phone_number
+      end
+
+      it "should match the phone number #7" do
+        {result, phone_number} = parse("03 3316005 xtensi\u00F3n, 12345678901234567890#", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "12345678901234567890"} == phone_number
+      end
+
+      it "should match the phone number #8" do
+        {result, phone_number} = parse("03 3316005extension.12345678901234567890", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "12345678901234567890"} == phone_number
+      end
+
+      it "should match the phone number #9" do
+        {result, phone_number} = parse("03 3316005 \u0434\u043E\u0431:12345678901234567890", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "12345678901234567890"} == phone_number
+      end
+
+      it "should match the error message #2" do
+        {result, message} = parse("03 3316005 extension 123456789012345678901", RegionCodeFixture.nz())
+        assert :error == result
+        assert ErrorMessages.too_long() == message
+      end
+    end
+
+    context "Long extension with auto-dialling label" do
+      it "should match the phone number #1" do
+        {result, phone_number} = parse("+12679000000,,123456789012345#", RegionCodeFixture.us())
+        assert :ok == result
+        assert %PhoneNumber{country_code: 1, national_number: 2_679_000_000, extension: "123456789012345"} == phone_number
+      end
+
+      it "should match the phone number #2" do
+        {result, phone_number} = parse("+12679000000;123456789012345#", RegionCodeFixture.us())
+        assert :ok == result
+        assert %PhoneNumber{country_code: 1, national_number: 2_679_000_000, extension: "123456789012345"} == phone_number
+      end
+
+      it "should match the phone number #3" do
+        {result, phone_number} = parse("+442034000000,,123456789#", RegionCodeFixture.gb())
+        assert :ok == result
+        assert %PhoneNumber{country_code: 44, national_number: 2_034_000_000, extension: "123456789"} == phone_number
+      end
+
+      it "should match the error message #1" do
+        {result, message} = parse("+12679000000,,1234567890123456#", RegionCodeFixture.us())
+        assert :error == result
+        assert ErrorMessages.not_a_number() == message
+      end
+    end
+
+    context "Short extension with ambiguous char" do
+      it "should match the phone number #1" do
+        {result, phone_number} = parse("03 3316005 x 123456789", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "123456789"} == phone_number
+      end
+
+      it "should match the phone number #2" do
+        {result, phone_number} = parse("03 3316005 x. 123456789", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "123456789"} == phone_number
+      end
+
+      it "should match the phone number #3" do
+        {result, phone_number} = parse("03 3316005 #123456789#", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "123456789"} == phone_number
+      end
+
+      it "should match the phone number #4" do
+        {result, phone_number} = parse("03 3316005 ~ 123456789", RegionCodeFixture.nz())
+        assert :ok == result
+        assert %{PhoneNumberFixture.nz_number() | extension: "123456789"} == phone_number
+      end
+
+      it "should match the error message #1" do
+        {result, message} = parse("03 3316005 ~ 1234567890", RegionCodeFixture.nz())
+        assert :error == result
+        assert ErrorMessages.too_long() == message
+      end
+    end
+
+    context "Short extension when not sure of label" do
+      it "should match the phone number #1" do
+        {result, phone_number} = parse("+1123-456-7890 666666#", RegionCodeFixture.us())
+        assert :ok == result
+        assert %PhoneNumber{country_code: 1, national_number: 1_234_567_890, extension: "666666"} == phone_number
+      end
+
+      it "should match the phone number #2" do
+        {result, phone_number} = parse("+11234567890-6#", RegionCodeFixture.us())
+        assert :ok == result
+        assert %PhoneNumber{country_code: 1, national_number: 1_234_567_890, extension: "6"} == phone_number
+      end
+
+      it "should match the error message #1" do
+        {result, message} = parse("+1123-456-7890 7777777#", RegionCodeFixture.us())
+        assert :error == result
+        assert ErrorMessages.not_a_number() == message
       end
     end
 

@@ -7,6 +7,10 @@ and this project aims to adhere to [Semantic Versioning](https://semver.org/spec
 
 ## [Unreleased]
 
+### Changed
+
+- Update extension patterns to current libphonenumber, adding "доб", `;` and `,,`
+
 ### Fixed
 
 - Exclude dev only mix task from package
