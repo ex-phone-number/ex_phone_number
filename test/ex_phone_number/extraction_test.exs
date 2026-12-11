@@ -46,6 +46,29 @@ defmodule ExPhoneNumber.ExtractionTest do
       it "should remove trailing RTL char" do
         assert "650) 253-0000" == extract_possible_number("(650) 253-0000\u200F")
       end
+
+      it "should remove trailing chars after non-ASCII text" do
+        assert "8 (423) 202-25-11 (\u0434\u043E\u0431. 100" ==
+                 extract_possible_number("8 (423) 202-25-11 (\u0434\u043E\u0431. 100)")
+      end
+    end
+
+    context "non-ASCII text before the number" do
+      it "should remove a Cyrillic label" do
+        assert "8 (423) 202-25-11" == extract_possible_number("\u0422\u0435\u043B.: 8 (423) 202-25-11")
+      end
+
+      it "should remove a Georgian label" do
+        assert "555 12 34 56" == extract_possible_number("\u10DB\u10DD\u10D1: 555 12 34 56")
+      end
+
+      it "should remove a label with umlauts" do
+        assert "0151 12345678" == extract_possible_number("R\u00FCckfragen \u00FCber: 0151 12345678")
+      end
+
+      it "should remove non-breaking spaces" do
+        assert "0151 12345678" == extract_possible_number("Tel.:\u00A0\u00A00151 12345678")
+      end
     end
   end
 

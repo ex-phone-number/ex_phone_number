@@ -10,6 +10,7 @@ and this project aims to adhere to [Semantic Versioning](https://semver.org/spec
 ### Fixed
 
 - Exclude dev only mix task from package
+- Fix parsing of numbers next to non-ASCII text, such as Cyrillic labels
 
 ## [0.4.12] - 2026-10-25
 

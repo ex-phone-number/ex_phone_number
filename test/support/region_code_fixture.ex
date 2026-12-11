@@ -25,6 +25,7 @@ defmodule RegionCodeFixture do
   def nz(), do: "NZ"
   def pl(), do: "PL"
   def re(), do: "RE"
+  def ru(), do: "RU"
   def se(), do: "SE"
   def sg(), do: "SG"
   def us(), do: "US"
