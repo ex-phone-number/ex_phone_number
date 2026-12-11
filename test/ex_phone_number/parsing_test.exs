@@ -4,6 +4,7 @@ defmodule ExPhoneNumber.ParsingTest do
   doctest ExPhoneNumber.Parsing
   import ExPhoneNumber.Parsing
   alias ExPhoneNumber.Constants.ErrorMessages
+  alias ExPhoneNumber.Model.PhoneNumber
   alias PhoneNumberFixture
 
   describe ".is_possible_number?/2" do
@@ -943,6 +944,26 @@ defmodule ExPhoneNumber.ParsingTest do
         {result, phone_number} = parse("+1 (645) 123 1234 ext. 910#", RegionCodeFixture.us())
         assert :ok == result
         assert PhoneNumberFixture.us_number_with_extension2() == phone_number
+      end
+    end
+
+    context "Non-ASCII text around the number" do
+      it "should match the phone number #1" do
+        {result, phone_number} = parse("\u0422\u0435\u043B\u0435\u0444\u043E\u043D: 8 (423) 202-25-11", RegionCodeFixture.ru())
+        assert :ok == result
+        assert %PhoneNumber{country_code: 7, national_number: 4_232_022_511} == phone_number
+      end
+
+      it "should match the phone number #2" do
+        {result, phone_number} = parse("R\u00FCckfragen \u00FCber: 0151 12345678", RegionCodeFixture.de())
+        assert :ok == result
+        assert %PhoneNumber{country_code: 49, national_number: 15_112_345_678} == phone_number
+      end
+
+      it "should match the phone number #3" do
+        {result, phone_number} = parse("Tel.:\u00A0\u00A00151 12345678", RegionCodeFixture.de())
+        assert :ok == result
+        assert %PhoneNumber{country_code: 49, national_number: 15_112_345_678} == phone_number
       end
     end
 
