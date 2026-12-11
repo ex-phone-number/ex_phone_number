@@ -20,11 +20,14 @@ defmodule ExPhoneNumber.Utilities do
 
   def matches_entirely?(nil, _string), do: false
 
-  def matches_entirely?(regex, string) when is_map(regex), do: matches_entirely?(regex.source, string)
+  # Keep the options of a compiled pattern (e.g. "iu" on the phone number patterns) when anchoring
+  # it: without them the pattern is case-sensitive and matches bytes instead of characters.
+  def matches_entirely?(%Regex{} = regex, string),
+    do: anchored_match?(Regex.compile!("^(?:" <> Regex.source(regex) <> ")$", Regex.opts(regex)), string)
 
-  def matches_entirely?(regex, string) do
-    regex = ~r/^(?:#{regex})$/
+  def matches_entirely?(regex, string), do: anchored_match?(~r/^(?:#{regex})$/, string)
 
+  defp anchored_match?(regex, string) do
     case Regex.run(regex, string, return: :index) do
       [{_index, length} | _tail] -> Kernel.byte_size(string) == length
       _ -> false
