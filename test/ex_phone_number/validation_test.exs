@@ -150,6 +150,15 @@ defmodule ExPhoneNumber.ValidationTest do
       it "should allow leading plus sign" do
         assert is_viable_phone_number?("+1\uFF09\u30003456789")
       end
+
+      it "should not treat non-Latin letters as punctuation" do
+        refute is_viable_phone_number?("123 \u0422\u0435\u043B")
+        refute is_viable_phone_number?("0800 \u0422\u0435\u043B")
+      end
+
+      it "should match extension labels case-insensitively" do
+        assert is_viable_phone_number?("(800) 901-3355 , EXT 7246433")
+      end
     end
   end
 
