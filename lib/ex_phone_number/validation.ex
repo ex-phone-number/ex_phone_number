@@ -95,13 +95,10 @@ defmodule ExPhoneNumber.Validation do
   end
 
   def is_valid_possible_number_length?(metadata, number) do
-    !Enum.member?(
-      [
-        ValidationResults.too_short(),
-        ValidationResults.invalid_length()
-      ],
-      test_number_length(number, metadata)
-    )
+    length = String.length(number)
+
+    metadata.minimum_possible_length != -1 and length >= metadata.minimum_possible_length and
+      (length > metadata.maximum_possible_length or :lists.member(length, metadata.prefix_strippable_lengths))
   end
 
   def is_valid_number?(%PhoneNumber{} = number) do

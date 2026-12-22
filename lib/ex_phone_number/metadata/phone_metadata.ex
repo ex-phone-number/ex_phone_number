@@ -60,7 +60,10 @@ defmodule ExPhoneNumber.Metadata.PhoneMetadata do
             # [%NumberFormat{}]
             number_format: [],
             # [%NumberFormat{}]
-            intl_number_format: []
+            intl_number_format: [],
+            prefix_strippable_lengths: [],
+            minimum_possible_length: nil,
+            maximum_possible_length: nil
 
   import SweetXml
   import ExPhoneNumber.Utilities
@@ -318,12 +321,12 @@ defmodule ExPhoneNumber.Metadata.PhoneMetadata do
 
     phone_metadata = %{
       phone_metadata
-      | fixed_line: process_phone_number_description(phone_metadata.fixed_line, phone_metadata)
+      | fixed_line: process_other_phone_number_description(phone_metadata.fixed_line, phone_metadata)
     }
 
     phone_metadata = %{
       phone_metadata
-      | mobile: process_phone_number_description(phone_metadata.mobile, phone_metadata)
+      | mobile: process_other_phone_number_description(phone_metadata.mobile, phone_metadata)
     }
 
     phone_metadata = %{
@@ -380,6 +383,16 @@ defmodule ExPhoneNumber.Metadata.PhoneMetadata do
       | same_mobile_and_fixed_line_pattern:
           phone_metadata.mobile.national_number_pattern ==
             phone_metadata.fixed_line.national_number_pattern
+    }
+
+    possible_lengths = phone_metadata.general.possible_lengths
+    local_lengths = (phone_metadata.fixed_line.local_possible_lengths || []) ++ (phone_metadata.mobile.local_possible_lengths || [])
+
+    phone_metadata = %{
+      phone_metadata
+      | prefix_strippable_lengths: possible_lengths -- local_lengths,
+        minimum_possible_length: hd(possible_lengths),
+        maximum_possible_length: List.last(possible_lengths)
     }
 
     {get_map_key(phone_metadata), phone_metadata}
@@ -576,6 +589,7 @@ defmodule ExPhoneNumber.Metadata.PhoneMetadata do
     %PhoneNumberDescription{
       national_number_pattern: national_number_pattern,
       possible_lengths: possible_lengths,
+      local_possible_lengths: description.local_possible_lengths,
       example_number: example_number
     }
   end

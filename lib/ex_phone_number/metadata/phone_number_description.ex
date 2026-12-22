@@ -4,6 +4,7 @@ defmodule ExPhoneNumber.Metadata.PhoneNumberDescription do
   defstruct national_number_pattern: nil,
             # list
             possible_lengths: nil,
+            local_possible_lengths: nil,
             # string
             example_number: nil
 
@@ -31,6 +32,7 @@ defmodule ExPhoneNumber.Metadata.PhoneNumberDescription do
     struct(%PhoneNumberDescription{}, %{
       national_number_pattern: kwlist.national_number_pattern,
       possible_lengths: possible_lengths,
+      local_possible_lengths: kwlist.local_possible_lengths,
       example_number: kwlist.example_number
     })
   end
