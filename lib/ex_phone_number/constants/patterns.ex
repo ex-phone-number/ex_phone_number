@@ -12,7 +12,7 @@ defmodule ExPhoneNumber.Constants.Patterns do
       "()\uFF08\uFF09\uFF3B\uFF3D.\\[\\]/~\u2053\u223C\uFF5E"
   end
 
-  def valid_digits(), do: "0-9\uFF10-\uFF19\u0660-\u0669\u06F0-\u06F9"
+  def valid_digits(), do: "0-9\uFF10-\uFF19\u0660-\u0669\u06F0-\u06F9\u1810-\u1819"
 
   def valid_alpha(), do: "A-Za-z"
 
